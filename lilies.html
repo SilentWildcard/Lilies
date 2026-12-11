@@ -7,9 +7,10 @@
     <style>
         html, body {
             margin: 0;
+            width: 100%;
             height: 100%;
-            background: #000;
-            overflow: hidden
+            overflow: hidden;
+            background: radial-gradient( ellipse at 50% 48%, rgba(164, 54, 112, 0.24) 0%, transparent 32% ), radial-gradient( ellipse at 48% 38%, rgba(102, 55, 174, 0.34) 0%, transparent 55% ), radial-gradient( ellipse at 12% 15%, rgba(51, 56, 125, 0.32) 0%, transparent 42% ), radial-gradient( ellipse at 88% 82%, rgba(112, 37, 85, 0.26) 0%, transparent 45% ), radial-gradient( ellipse at center, #21112f 0%, #100b20 55%, #05040c 100% );
         }
 
         canvas {
@@ -17,7 +18,8 @@
             inset: 0;
             width: 100%;
             height: 100%;
-            display: block
+            display: block;
+            background: transparent;
         }
     </style>
 </head>
@@ -27,7 +29,7 @@
 
         const TAU = Math.PI * 2;
         const cv = document.getElementById('gl');
-        const gl = cv.getContext('webgl', { antialias: true, alpha: false, preserveDrawingBuffer: true });
+        const gl = cv.getContext('webgl', { antialias: true, alpha: true, preserveDrawingBuffer: true });
 
         let _s = 20261110;
         function rand() { _s = (_s * 1664525 + 1013904223) >>> 0; return _s / 4294967296; }
@@ -332,7 +334,7 @@
         const R = [cy, sx * sy, -cx * sy, 0, cx, sx, sy, -sx * cy, cx * cy];
         const asp = cv.width / cv.height;
         gl.depthMask(true);   // must be on, or the depth buffer is never cleared
-        gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
         gl.uniformMatrix3fv(U.uR, false, R);
         gl.uniform1f(U.uT, t); gl.uniform1f(U.uAsp, asp);
