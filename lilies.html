@@ -10,7 +10,7 @@
             width: 100%;
             height: 100%;
             overflow: hidden;
-            background: radial-gradient( ellipse at 50% 48%, rgba(164, 54, 112, 0.24) 0%, transparent 32% ), radial-gradient( ellipse at 48% 38%, rgba(102, 55, 174, 0.34) 0%, transparent 55% ), radial-gradient( ellipse at 12% 15%, rgba(51, 56, 125, 0.32) 0%, transparent 42% ), radial-gradient( ellipse at 88% 82%, rgba(112, 37, 85, 0.26) 0%, transparent 45% ), radial-gradient( ellipse at center, #21112f 0%, #100b20 55%, #05040c 100% );
+            background: linear-gradient( rgba(8, 5, 18, 0.25), rgba(8, 5, 18, 0.25) ), url("assets/images/bg.webp") center center / cover no-repeat fixed;
         }
 
         canvas {
@@ -21,10 +21,214 @@
             display: block;
             background: transparent;
         }
+
+        #starfield {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image: radial-gradient(1px 1px at 10% 20%, #fff 99%, transparent), radial-gradient(2px 2px at 35% 70%, #e9c77a 99%, transparent), radial-gradient(1px 1px at 65% 30%, #fff 99%, transparent), radial-gradient(2px 2px at 85% 80%, #e9c77a 99%, transparent), radial-gradient(1px 1px at 50% 50%, #fff 99%, transparent);
+            background-size: 250px 250px;
+            animation: starDrift 35s linear infinite;
+        }
+
+        @keyframes starDrift {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(-250px);
+            }
+        }
+
+
+        #gold-particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+            background-image: radial-gradient(2px 2px at 15% 25%, rgba(255, 215, 130, 0.9) 50%, transparent 100%), radial-gradient(3px 3px at 40% 65%, rgba(255, 190, 90, 0.75) 50%, transparent 100%), radial-gradient(2px 2px at 72% 35%, rgba(255, 230, 160, 0.9) 50%, transparent 100%), radial-gradient(3px 3px at 88% 75%, rgba(255, 200, 110, 0.8) 50%, transparent 100%);
+            background-size: 320px 320px;
+            animation: goldFloat 18s ease-in-out infinite alternate;
+            opacity: 0.8;
+        }
+
+        @keyframes goldFloat {
+            from {
+                transform: translateY(12px);
+                opacity: 0.35;
+            }
+
+            to {
+                transform: translateY(-28px);
+                opacity: 0.9;
+            }
+        }
+
+        #firefly-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 3;
+            overflow: hidden;
+        }
+
+        .firefly {
+            position: absolute;
+            border-radius: 50%;
+            background: #fff1bd;
+            translate: -50% -50%;
+            box-shadow: 0 0 5px 2px rgba(255, 225, 155, 0.95), 0 0 13px 5px rgba(255, 190, 85, 0.7), 0 0 25px 9px rgba(255, 160, 65, 0.25);
+            animation: fireflyGlow 1.8s ease-in-out infinite alternate;
+        }
+
+            .firefly::after {
+                content: "";
+                position: absolute;
+                inset: -5px;
+                border-radius: 50%;
+                background: rgba(255, 210, 120, 0.25);
+                filter: blur(5px);
+            }
+
+        @keyframes fireflyGlow {
+            from {
+                opacity: 0.35;
+                scale: 0.7;
+            }
+
+            to {
+                opacity: 1;
+                scale: 1.35;
+            }
+        }
+
+        #moon-glow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            background: radial-gradient( ellipse at 35% 35%, rgba(190, 115, 255, 0.20), transparent 30% ), radial-gradient( ellipse at 65% 40%, rgba(255, 190, 120, 0.16), transparent 28% ), radial-gradient( ellipse at 45% 65%, rgba(220, 125, 210, 0.18), transparent 32% );
+            filter: blur(18px);
+            animation: moonPulse 7s ease-in-out infinite alternate;
+        }
+
+        @keyframes moonPulse {
+            from {
+                opacity: 0.55;
+                transform: scale(0.96);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1.06);
+            }
+        }
+
+        #starfield {
+            z-index: 0;
+        }
+
+        canvas {
+            z-index: 2;
+        }
+
+        #gold-particles {
+            z-index: 3;
+        }
+
+        #firefly-layer {
+            z-index: 4;
+        }
+
+        #petal-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 3;
+        }
+
+        .floating-petal {
+            position: absolute;
+            top: -30px;
+            width: 10px;
+            height: 16px;
+            border-radius: 80% 10% 80% 10%;
+            background: linear-gradient( 135deg, rgba(255, 220, 235, 0.75), rgba(210, 145, 205, 0.18) );
+            box-shadow: 0 0 10px rgba(255, 190, 225, 0.25);
+            opacity: 0;
+            animation: petalFall linear infinite;
+        }
+
+        @keyframes petalFall {
+            0% {
+                transform: translate3d(0, -5vh, 0) rotate(0deg);
+                opacity: 0;
+            }
+
+            12% {
+                opacity: 0.75;
+            }
+
+            85% {
+                opacity: 0.55;
+            }
+
+            100% {
+                transform: translate3d(100px, 110vh, 0) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        #mist-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+            opacity: 1;
+        }
+
+        .mist {
+            position: absolute;
+            width: 75vw;
+            height: 45vh;
+            border-radius: 50%;
+            background: radial-gradient( ellipse, rgba(190, 135, 235, 0.38), rgba(155, 115, 205, 0.16) 40%, transparent 72% );
+            filter: blur(35px);
+            animation: mistDrift 22s ease-in-out infinite alternate;
+        }
+
+            .mist:nth-child(2) {
+                width: 65vw;
+                height: 38vh;
+                background: radial-gradient( ellipse, rgba(255, 190, 155, 0.28), rgba(220, 145, 180, 0.12) 45%, transparent 72% );
+                animation-duration: 28s;
+                animation-delay: -8s;
+            }
+
+        @keyframes mistDrift {
+            from {
+                transform: translate(-12vw, 8vh) scale(0.9);
+            }
+
+            to {
+                transform: translate(18vw, -5vh) scale(1.15);
+            }
+        }
+
+
     </style>
 </head>
 <body>
+    <div id="starfield"></div>
+    <div id="petal-layer"></div>
+    <div id="moon-glow"></div>
+    <div id="mist-layer"></div>
     <canvas id="gl"></canvas>
+    <div id="firefly-layer"></div>
     <script>
 
         const TAU = Math.PI * 2;
@@ -90,7 +294,30 @@
         wiltY: [0.88, 0.76, 0.26], wiltP: [0.74, 0.40, 0.50], leafD: [0.10, 0.26, 0.08], leafL: [0.32, 0.52, 0.18],
         };
 
-        function addPetal(fr, o, mode, nPts, nHair) {
+        const PALETTES = {
+    icy: {
+        crimson: [0.38, 0.65, 0.88],
+        pink: [0.70, 0.86, 1.00],
+        pale: [0.94, 0.98, 1.00],
+        deep: [0.18, 0.36, 0.58],
+        nectar: [0.95, 0.84, 0.62],
+        backPink: [0.52, 0.70, 0.86],
+        backGreen: [0.62, 0.72, 0.75]
+    },
+
+    pearl: {
+        crimson: [0.78, 0.75, 0.65],
+        pink: [0.94, 0.91, 0.82],
+        pale: [1.00, 0.99, 0.94],
+        deep: [0.58, 0.53, 0.42],
+        nectar: [0.96, 0.76, 0.38],
+        backPink: [0.82, 0.79, 0.70],
+        backGreen: [0.70, 0.72, 0.62]
+    }
+};
+
+        function addPetal(fr, o, mode, nPts, nHair, palette = C) {
+    const colors = mode === 'lily' ? palette : C;
         const S = petalSurface(o);
         const spots = [];
         if (mode !== 'leaf') for (let i = 0; i < (mode === 'lily' ? 110 : 40); i++)
@@ -109,22 +336,25 @@
         c = mix3(C.leafD, C.leafL, 0.25 + 0.5 * rand() * u); if (av < 0.06) c = mix3(c, C.leafL, 0.6);
         } else if (mode === 'wilt') {
         c = mix3(C.wiltY, C.wiltP, smooth(0.25, 0.9, av) * 0.8 + 0.15 * Math.sin(u * 9 + v * 3));
-        c = mix3(c, C.pale, smooth(0.86, 1, av) * 0.8);
+        c = mix3(c, colors.pale, smooth(0.86, 1, av) * 0.8);
         } else if (front) {
-        c = mix3(C.crimson, C.pink, smooth(0.3, 0.85, av));
-        if (av < 0.12 && u > 0.25) c = mix3(c, C.deep, 0.35 * (1 - av / 0.12));
-        c = mix3(c, C.pale, Math.max(smooth(0.8, 1.0, av), smooth(0.86, 1, u) * 0.6));
+        c = mix3(colors.crimson, colors.pink, smooth(0.3, 0.85, av));
+        if (av < 0.12 && u > 0.25) c = mix3(c, colors.deep, 0.35 * (1 - av / 0.12));
+        c = mix3(c, colors.pale, Math.max(smooth(0.8, 1.0, av), smooth(0.86, 1, u) * 0.6));
         const nect = (1 - smooth(0.12, 0.5, u)) * (1 - smooth(0.08, 0.3 + 0.2 * (1 - u), av));
-        c = mix3(c, C.nectar, nect);
+        c = mix3(c, colors.nectar, nect);
         } else {
-        c = mix3(C.backPink, C.backGreen, (1 - smooth(0.0, 0.35, av)) * 0.75);
-        c = mix3(c, C.pale, smooth(0.8, 1, av) * 0.7);
+        c = mix3(colors.backPink, colors.backGreen, (1 - smooth(0.0, 0.35, av)) * 0.75);
+        c = mix3(c, colors.pale, smooth(0.8, 1, av) * 0.7);
         }
         if (mode !== 'leaf' && (front || mode === 'wilt')) {
         const w = S.width(u);
         for (let s = 0; s < spots.length; s++) {
         const sp = spots[s], du = (u - sp[0]) * o.L, dv = (v - sp[1]) * w;
-        if (du * du * 0.5 + dv * dv < sp[2] * sp[2]) { c = mix3(c, C.deep, mode === 'lily' ? 0.9 : 0.5); break; }
+        if (du * du * 0.5 + dv * dv < sp[2] * sp[2]) {
+    c = mix3(c, mode === 'lily' ? colors.deep : C.deep, mode === 'lily' ? 0.9 : 0.5);
+    break;
+}
         }
         }
         const diff = Math.max(0, n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]);
@@ -159,7 +389,7 @@
         };
         }
 
-        function addStamens(fr, L) {
+       function addStamens(fr, L, palette = 'original') {
         const base = rnd(0, TAU);
         for (let i = 0; i < 7; i++) {
         const pist = i === 6, a = pist ? rnd(0, TAU) : base + i * TAU / 6 + rnd(-.25, .25);
@@ -168,7 +398,11 @@
         const at = t => { const r = spread * len * t * t, z = len * t * (1 - 0.15 * t); return [ca * r, sa * r, z]; };
         for (let k = 0; k < 520; k++) {
         const t = rand(), p = at(t), j = 0.007 * L;
-        const c = pist ? [0.72, 0.8, 0.42] : mix3([0.80, 0.86, 0.36], [0.97, 0.80, 0.2], t);
+       const c = palette === 'icy'
+    ? (pist ? [0.72, 0.82, 0.92] : mix3([0.58, 0.74, 0.88], [0.90, 0.96, 1.00], t))
+    : palette === 'pearl'
+    ? (pist ? [0.82, 0.68, 0.42] : mix3([0.78, 0.66, 0.46], [1.00, 0.88, 0.62], t))
+    : (pist ? [0.72, 0.8, 0.42] : mix3([0.80, 0.86, 0.36], [0.97, 0.80, 0.2], t));
         const sh = rnd(0.7, 1.15);
         put(PTS, fr.pt([p[0] + rnd(-j, j), p[1] + rnd(-j, j), p[2] + rnd(-j, j)]), c.map(x => Math.min(1, x * sh)), [0, 0, 0], rand(), 0);
         }
@@ -178,7 +412,11 @@
         const s = rnd(-1, 1), th = rnd(0, TAU), rr = (pist ? 0.022 : 0.02) * L * Math.sqrt(1 - s * s);
         const along = pist ? ax : side, o2 = cross(along, pist ? side : ax), hl = (pist ? 0.02 : 0.075) * L;
         const p = [0, 1, 2].map(q => tip[q] + along[q] * s * hl + (o2[q] * Math.cos(th) + (pist ? side[q] : ax[q]) * Math.sin(th)) * rr);
-        const c = pist ? [0.45, 0.5, 0.22] : mix3([0.55, 0.2, 0.05], [0.9, 0.5, 0.15], rand());
+        const c = palette === 'icy'
+    ? (pist ? [0.62, 0.76, 0.88] : mix3([0.48, 0.62, 0.76], [0.82, 0.91, 1.00], rand()))
+    : palette === 'pearl'
+    ? (pist ? [0.72, 0.58, 0.34] : mix3([0.62, 0.43, 0.22], [0.96, 0.78, 0.48], rand()))
+    : (pist ? [0.45, 0.5, 0.22] : mix3([0.55, 0.2, 0.05], [0.9, 0.5, 0.15], rand()));
         put(PTS, fr.pt(p), c, [0, 0, 0], rand(), 0);
         }
         }
@@ -189,9 +427,24 @@
         const n = opts.n || 15000;
         for (let k = 0; k < 2; k++) for (let i = 0; i < 3; i++) {
         const az = base + i * TAU / 3 + (k ? TAU / 6 : 0) + rnd(-.12, .12);
-        addPetal(fr, petalOpts(L, az, k === 1, droop), droop ? 'wilt' : 'lily', k ? n : n * 0.8 | 0, droop ? 400 : 700);
+       addPetal(
+    fr,
+    petalOpts(L, az, k === 1, droop),
+    droop ? 'wilt' : 'lily',
+    k ? n : n * 0.8 | 0,
+    droop ? 400 : 700,
+    opts.palette || C
+);
         }
-        if (!droop) addStamens(fr, L);
+        if (!droop) {
+    const stamenPalette = opts.palette === PALETTES.pearl
+        ? 'pearl'
+        : opts.palette === PALETTES.icy
+        ? 'icy'
+        : 'original';
+
+    addStamens(fr, L, stamenPalette);
+}
         }
 
         function addLeaf(origin, axis, az, L) {
@@ -250,7 +503,13 @@
         addLeaf([0.55, 0.9, -0.4], [0.6, 0.6, 0.2], 0.4, 0.7);
         addBud(bud.c, bud.a, bud.L);
         addLily(wilt.c, wilt.a, wilt.L, { wilt: true, n: 9000 });
-        for (const f of F) addLily(f.c, f.a, f.L);
+        F.forEach((f, i) => {
+    const palette = i === 0 ? C :
+                    i === 1 ? PALETTES.icy :
+                    PALETTES.pearl;
+
+    addLily(f.c, f.a, f.L, { palette });
+});
 
         const bins = new Map(), bh = 0.022;
         surfSamples.forEach((p, i) => { const k = Math.floor(p[1] / bh); if (!bins.has(k)) bins.set(k, []); bins.get(k).push(i); });
@@ -354,6 +613,143 @@
         requestAnimationFrame(frameLoop);
         }
         requestAnimationFrame(frameLoop);
+
+        // ===== CELESTIAL LILY FIREFLIES =====
+
+        // ===== CELESTIAL LILY ORBITING FIREFLIES =====
+
+        const fireflyLayer = document.getElementById("firefly-layer");
+
+        const lilyOrbits = [
+        { center: [-0.52, 0.80, 0.00], count: 7 },
+        { center: [0.52, 0.18, 0.28], count: 7 },
+        { center: [-0.60, -0.85, 0.12], count: 7 }
+        ];
+
+        const fireflies = [];
+
+        lilyOrbits.forEach((lily, index) => {
+        for (let i = 0; i < lily.count; i++) {
+        const fly = document.createElement("div");
+        fly.className = "firefly";
+
+        const size = 2.5 + Math.random() * 3;
+
+        fly.style.width = `${size}px`;
+        fly.style.height = `${size}px`;
+
+        fly.style.animationDelay = `${Math.random() * 2}s`;
+
+        fireflyLayer.appendChild(fly);
+
+        fireflies.push({
+        element: fly,
+        center: lily.center,
+
+        angle: (Math.PI * 2 / lily.count) * i
+        + Math.random() * 0.5,
+
+        radiusX: 0.35 + Math.random() * 0.22,
+        radiusY: 0.24 + Math.random() * 0.18,
+
+        speed: 0.35 + Math.random() * 0.35,
+        phase: Math.random() * Math.PI * 2,
+
+        direction: Math.random() > 0.5 ? 1 : -1
+        });
+        }
+        });
+
+        function projectLily(center) {
+        const asp = cv.width / cv.height;
+
+        const ay = Math.sin(t * 0.23) * 0.10 + mouse.x * 0.28;
+        const ax = Math.sin(t * 0.17 + 1) * 0.04 + mouse.y * 0.16;
+
+        const cy = Math.cos(ay);
+        const sy = Math.sin(ay);
+        const cx = Math.cos(ax);
+        const sx = Math.sin(ax);
+
+        const R = [
+        cy, sx * sy, -cx * sy,
+        0, cx, sx,
+        sy, -sx * cy, cx * cy
+        ];
+
+        const x = R[0] * center[0] + R[3] * center[1] + R[6] * center[2];
+        const y = R[1] * center[0] + R[4] * center[1] + R[7] * center[2];
+        const z = R[2] * center[0] + R[5] * center[1] + R[8] * center[2];
+
+        const w = 6 - z;
+        const uF = Math.min(3, 6 * asp / 1.8);
+
+        const screenX = (x * uF / asp / w + 1) * W / 2;
+        const screenY = (1 - (y + 0.22) * uF / w) * H / 2;
+
+        const scale = H * uF / (2 * w);
+
+        return { x: screenX, y: screenY, scale };
+        }
+
+        function animateFireflies() {
+        fireflies.forEach(fly => {
+        const center = projectLily(fly.center);
+
+        fly.angle += fly.speed * fly.direction * 0.016;
+
+        const wobble = Math.sin(t * 1.4 + fly.phase) * 0.035;
+
+        const x = center.x +
+        Math.cos(fly.angle) * (fly.radiusX + wobble) * center.scale;
+
+        const y = center.y +
+        Math.sin(fly.angle) * (fly.radiusY + wobble) * center.scale;
+
+        fly.element.style.left = `${x}px`;
+        fly.element.style.top = `${y}px`;
+
+        const twinkle = 0.65 + 0.35 *
+        Math.sin(t * 2.5 + fly.phase);
+
+        fly.element.style.opacity = twinkle;
+        });
+
+        requestAnimationFrame(animateFireflies);
+        }
+
+        animateFireflies();
+
+        // ===== DRIFTING CELESTIAL PETALS =====
+
+        const petalLayer = document.getElementById("petal-layer");
+
+        for (let i = 0; i < 18; i++) {
+        const petal = document.createElement("div");
+        petal.className = "floating-petal";
+
+        const size = 7 + Math.random() * 9;
+
+        petal.style.left = `${Math.random() * 100}%`;
+        petal.style.width = `${size}px`;
+        petal.style.height = `${size * 1.5}px`;
+        petal.style.animationDuration = `${12 + Math.random() * 16}s`;
+        petal.style.animationDelay = `${-Math.random() * 25}s`;
+
+        petalLayer.appendChild(petal);
+        }
+
+        // ===== DREAMLIKE ATMOSPHERIC MIST =====
+
+const mistLayer = document.getElementById("mist-layer");
+
+for (let i = 0; i < 2; i++) {
+    const mist = document.createElement("div");
+    mist.className = "mist";
+    mist.style.left = `${10 + i * 35}%`;
+    mist.style.top = `${35 + i * 20}%`;
+    mistLayer.appendChild(mist);
+}
     </script>
 </body>
 </html>
